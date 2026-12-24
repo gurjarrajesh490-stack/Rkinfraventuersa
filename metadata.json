@@ -1,0 +1,6 @@
+{
+  "name": "RK INFRA & VENTURES",
+  "description": "Official corporate website of RK INFRA & VENTURES — mobile application development and software publishing for UK, European, and global audiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
