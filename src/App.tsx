@@ -126,14 +126,10 @@ export default function App() {
           <>
             {/* Hero Section */}
             <section className="bg-white">
-              <div className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-10 pb-12 sm:pt-14 sm:pb-14">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                  <div className="lg:col-span-6 flex flex-col justify-center">
-                    <p className="font-mono text-xs font-medium text-[#0F2D4A] tracking-wide">
-                      {ORGANIZATION.domainLabel}
-                    </p>
-
-                    <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.4rem)] font-bold leading-[1.1] tracking-tight text-[#0B1F33]">
+              <div className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-6 pb-10 sm:pt-8 sm:pb-12">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                  <div className="lg:col-span-6 flex flex-col justify-start lg:pt-4">
+                    <h1 className="text-[clamp(2.1rem,4vw,3.4rem)] font-bold leading-[1.1] tracking-tight text-[#0B1F33]">
                       {ORGANIZATION.name}
                     </h1>
 
