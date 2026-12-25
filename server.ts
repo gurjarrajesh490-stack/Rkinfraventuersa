@@ -1,7 +1,6 @@
 import express from 'express';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,8 +9,6 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
-const DATA_DIR = path.resolve(__dirname, 'data');
-const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const DEFAULT_CONTACT_EMAIL = 'support@rkinfraventures.in';
 const DEFAULT_RESEND_FROM = 'support@rkinfraventures.in';
 const RESEND_API_URL = 'https://api.resend.com/emails';
@@ -37,16 +34,6 @@ const PHONE_PATTERN = /^[0-9+\-\s()]{6,25}$/;
 interface RateEntry {
   count: number;
   resetAt: number;
-}
-
-interface StoredInquiry {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  topic: string;
-  message: string;
-  submittedAt: string;
 }
 
 interface ResendResponse {
@@ -97,37 +84,6 @@ function cleanEnvValue(value: string | undefined): string {
     return trimmed.slice(1, -1).trim();
   }
   return trimmed;
-}
-
-let writeQueue: Promise<void> = Promise.resolve();
-
-function saveInquiry(inquiry: StoredInquiry): Promise<void> {
-  const task = writeQueue.then(async () => {
-    await fsp.mkdir(DATA_DIR, { recursive: true });
-
-    let existing: StoredInquiry[] = [];
-    try {
-      const raw = await fsp.readFile(INQUIRIES_FILE, 'utf8');
-      const parsed: unknown = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        existing = parsed as StoredInquiry[];
-      }
-    } catch {
-      existing = [];
-    }
-
-    existing.push(inquiry);
-
-    const tempFile = `${INQUIRIES_FILE}.${crypto.randomUUID()}.tmp`;
-    await fsp.writeFile(tempFile, JSON.stringify(existing, null, 2), 'utf8');
-    await fsp.rename(tempFile, INQUIRIES_FILE);
-  });
-
-  writeQueue = task.catch(() => {
-    // Keep the queue alive for subsequent submissions even if one write fails.
-  });
-
-  return task;
 }
 
 async function startServer() {
@@ -199,24 +155,6 @@ async function startServer() {
       return;
     }
 
-    const inquiry: StoredInquiry = {
-      id: crypto.randomUUID(),
-      name: stripLineBreaks(rawName),
-      email: stripLineBreaks(rawEmail),
-      phone: stripLineBreaks(rawPhone) || 'Not provided',
-      topic: ALLOWED_TOPICS.has(rawTopic) ? rawTopic : 'General Inquiry',
-      message: rawMessage,
-      submittedAt: new Date().toISOString(),
-    };
-
-    let savedLocally = false;
-    try {
-      await saveInquiry(inquiry);
-      savedLocally = true;
-    } catch {
-      savedLocally = false;
-    }
-
     const apiKey = cleanEnvValue(process.env.RESEND_API_KEY);
     const fromEmail =
       stripLineBreaks(cleanEnvValue(process.env.RESEND_FROM)) || DEFAULT_RESEND_FROM;
@@ -227,37 +165,43 @@ async function startServer() {
       res.status(503).json({
         ok: false,
         configured: false,
-        saved: savedLocally,
-        id: inquiry.id,
         error:
           'Direct email delivery is not configured yet. Add RESEND_API_KEY in Settings → Secrets, or tap Open Email App below to send immediately.',
       });
       return;
     }
 
-    const subject = `[${inquiry.topic}] Website Inquiry from ${inquiry.name}`;
+    const id = crypto.randomUUID();
+    const refId = id.slice(0, 8).toUpperCase();
+    const safeName = stripLineBreaks(rawName);
+    const safeEmail = stripLineBreaks(rawEmail);
+    const safePhone = stripLineBreaks(rawPhone) || 'Not provided';
+    const safeTopic = ALLOWED_TOPICS.has(rawTopic) ? rawTopic : 'General Inquiry';
+    const submittedAt = new Date().toISOString();
+
+    const subject = `[${safeTopic}] Website Inquiry from ${safeName}`;
     const textBody = [
       'New inquiry submitted via rkinfraventures.in',
       '',
-      `Full Name: ${inquiry.name}`,
-      `Email Address: ${inquiry.email}`,
-      `Contact Number: ${inquiry.phone}`,
-      `Subject Category: ${inquiry.topic}`,
-      `Reference ID: ${inquiry.id.slice(0, 8).toUpperCase()}`,
+      `Full Name: ${safeName}`,
+      `Email Address: ${safeEmail}`,
+      `Contact Number: ${safePhone}`,
+      `Subject Category: ${safeTopic}`,
+      `Reference ID: ${refId}`,
       '',
       'Message:',
-      inquiry.message,
+      rawMessage,
     ].join('\n');
 
     const htmlBody = `
       <div style="font-family: Arial, sans-serif; color: #0B1F33; line-height: 1.6; max-width: 600px;">
         <h2 style="margin: 0 0 12px; color: #0F2D4A; font-size: 18px;">New Website Inquiry</h2>
-        <p style="margin: 0 0 6px;"><strong>Full Name:</strong> ${escapeHtml(inquiry.name)}</p>
-        <p style="margin: 0 0 6px;"><strong>Email Address:</strong> ${escapeHtml(inquiry.email)}</p>
-        <p style="margin: 0 0 6px;"><strong>Contact Number:</strong> ${escapeHtml(inquiry.phone)}</p>
-        <p style="margin: 0 0 6px;"><strong>Subject Category:</strong> ${escapeHtml(inquiry.topic)}</p>
-        <p style="margin: 0 0 16px;"><strong>Reference ID:</strong> ${escapeHtml(inquiry.id.slice(0, 8).toUpperCase())}</p>
-        <div style="padding: 14px; background: #F5F7FA; border: 1px solid #DCE3EC; border-radius: 6px; white-space: pre-wrap;">${escapeHtml(inquiry.message)}</div>
+        <p style="margin: 0 0 6px;"><strong>Full Name:</strong> ${escapeHtml(safeName)}</p>
+        <p style="margin: 0 0 6px;"><strong>Email Address:</strong> ${escapeHtml(safeEmail)}</p>
+        <p style="margin: 0 0 6px;"><strong>Contact Number:</strong> ${escapeHtml(safePhone)}</p>
+        <p style="margin: 0 0 6px;"><strong>Subject Category:</strong> ${escapeHtml(safeTopic)}</p>
+        <p style="margin: 0 0 16px;"><strong>Reference ID:</strong> ${escapeHtml(refId)}</p>
+        <div style="padding: 14px; background: #F5F7FA; border: 1px solid #DCE3EC; border-radius: 6px; white-space: pre-wrap;">${escapeHtml(rawMessage)}</div>
         <p style="margin: 16px 0 0; font-size: 12px; color: #58677A;">Sent from RK INFRA &amp; VENTURES website contact form.</p>
       </div>
     `;
@@ -272,7 +216,7 @@ async function startServer() {
         body: JSON.stringify({
           from: fromEmail,
           to: [toEmail],
-          reply_to: inquiry.email,
+          reply_to: safeEmail,
           subject,
           text: textBody,
           html: htmlBody,
@@ -286,10 +230,9 @@ async function startServer() {
         res.status(200).json({
           ok: true,
           delivered: true,
-          saved: savedLocally,
-          id: inquiry.id,
+          id,
           emailId: responseData.id,
-          submittedAt: inquiry.submittedAt,
+          submittedAt,
         });
         return;
       }
@@ -335,8 +278,7 @@ async function startServer() {
 
       res.status(502).json({
         ok: false,
-        saved: savedLocally,
-        id: inquiry.id,
+        id,
         code: errorName,
         error: userMessage,
       });
@@ -354,8 +296,7 @@ async function startServer() {
 
       res.status(502).json({
         ok: false,
-        saved: savedLocally,
-        id: inquiry.id,
+        id,
         code: errCode,
         error:
           'Could not reach the email delivery service right now. Use Open Email App below to send directly.',
