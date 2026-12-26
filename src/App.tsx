@@ -15,6 +15,7 @@ import { PrivacyPolicySection } from './components/PrivacyPolicySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ORGANIZATION } from './data/organization';
+import { PAGE_SEO } from './data/seo';
 
 const VALID_PAGES: PageId[] = [
   'home',
@@ -66,17 +67,17 @@ const HOME_DIRECTORY: { id: PageId; label: string; title: string; description: s
 
 const OFFICE_HIGHLIGHTS = [
   {
-    src: '/src/assets/images/office_reception_1798038558742.jpg',
+    src: '/assets/optimized/office-reception.webp',
     title: 'Reception & Lounge',
     alt: 'Corporate reception lounge with wood slats and navy sofa',
   },
   {
-    src: '/src/assets/images/office_team_workstation_1798038558207.jpg',
+    src: '/assets/optimized/office-workstation.webp',
     title: 'Development Floor',
     alt: 'Bright software development office floor with white desks',
   },
   {
-    src: '/src/assets/images/office_meeting_room_1798038558588.jpg',
+    src: '/assets/optimized/office-meeting.webp',
     title: 'Strategy & Review Room',
     alt: 'Glass corporate meeting room with oak table and navy chairs',
   },
@@ -95,6 +96,26 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    const meta = PAGE_SEO[activePage];
+    document.title = meta.title;
+
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[property="og:title"]', meta.title);
+    setMetaContent('meta[property="og:description"]', meta.description);
+    setMetaContent('meta[property="og:url"]', meta.canonical);
+    setMetaContent('meta[name="twitter:title"]', meta.title);
+    setMetaContent('meta[name="twitter:description"]', meta.description);
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', meta.canonical);
+  }, [activePage]);
 
   const navigate = (page: PageId) => {
     setActivePage(page);
@@ -274,6 +295,10 @@ export default function App() {
                         <img
                           src={office.src}
                           alt={office.alt}
+                          width={800}
+                          height={600}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
                         />

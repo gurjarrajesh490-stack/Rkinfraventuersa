@@ -23,8 +23,12 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="md:col-span-5">
             <div className="inline-flex items-center gap-3 bg-white rounded-md p-2 pr-4">
               <img
-                src="/assets/aistudio/1798077714671_dccab962.png"
+                src="/assets/optimized/logo-256.webp"
                 alt="RK INFRA & VENTURES official logo"
+                width={56}
+                height={56}
+                loading="lazy"
+                decoding="async"
                 className="w-14 h-14 object-contain shrink-0"
               />
               <div>

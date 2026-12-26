@@ -43,8 +43,12 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
           className="flex items-center gap-2.5 font-display text-[15px] sm:text-base font-bold tracking-tight text-[#0F2D4A] whitespace-nowrap shrink-0"
         >
           <img
-            src="/assets/aistudio/1798077714671_dccab962.png"
+            src="/assets/optimized/logo-256.webp"
             alt="RK INFRA & VENTURES logo"
+            width={40}
+            height={40}
+            decoding="async"
+            fetchPriority="high"
             className="w-10 h-10 object-contain rounded-sm bg-white shrink-0"
           />
           <span>{ORGANIZATION.name}</span>

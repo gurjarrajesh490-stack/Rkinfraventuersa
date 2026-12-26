@@ -31,9 +31,9 @@ import {
   Download,
 } from 'lucide-react';
 
-const PRODUCT_BAG_IMG = '/src/assets/images/app_prod_bag_1798038262787.jpg';
-const PRODUCT_ORGANIZER_IMG = '/src/assets/images/app_prod_organizer_1798038263682.jpg';
-const TRUCK_BANNER_IMG = '/src/assets/images/app_truck_banner_1798038262238.jpg';
+const PRODUCT_BAG_IMG = '/assets/optimized/app-prod-bag.webp';
+const PRODUCT_ORGANIZER_IMG = '/assets/optimized/app-prod-organizer.webp';
+const TRUCK_BANNER_IMG = '/assets/optimized/app-truck-banner.webp';
 
 interface ShowcaseSlide {
   id: string;
@@ -169,6 +169,10 @@ const SLIDES: ShowcaseSlide[] = [
               <img
                 src={PRODUCT_BAG_IMG}
                 alt="Canvas weekender bag"
+                width={56}
+                height={56}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-14 h-14 rounded-sm object-cover shrink-0 bg-[#E9EEF4]"
               />
@@ -186,6 +190,10 @@ const SLIDES: ShowcaseSlide[] = [
               <img
                 src={PRODUCT_ORGANIZER_IMG}
                 alt="Slate desk organizer tray"
+                width={56}
+                height={56}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-14 h-14 rounded-sm object-cover shrink-0 bg-[#F1F3F5]"
               />
@@ -451,6 +459,10 @@ const SLIDES: ShowcaseSlide[] = [
           <img
             src={TRUCK_BANNER_IMG}
             alt="Commercial freight truck driving on highway at sunset"
+            width={400}
+            height={224}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
           />

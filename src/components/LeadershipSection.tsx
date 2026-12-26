@@ -44,21 +44,25 @@ export function LeadershipSection({ compact = false, onViewAbout }: LeadershipSe
           )}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-8 max-w-[960px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {TEAM_MEMBERS.map((member) => (
             <article
               key={member.id}
-              className="bg-white border border-[#DCE3EC] rounded-md overflow-hidden flex flex-col"
+              className="bg-white border border-[#DCE3EC] rounded-md overflow-hidden flex flex-col max-w-[320px] w-full mx-auto"
             >
-              <div className="aspect-[4/4] bg-[#F0F4F8] overflow-hidden border-b border-[#DCE3EC]">
+              <div className="aspect-square bg-[#F0F4F8] overflow-hidden border-b border-[#DCE3EC]">
                 {!failedPhotos[member.id] ? (
                   <img
                     src={member.photo}
                     alt={`${member.name}, ${member.role}`}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
                     onError={() =>
                       setFailedPhotos((prev) => ({ ...prev, [member.id]: true }))
                     }
-                    className={`w-full h-full object-cover ${member.objectPositionClass}`}
+                    className={`w-full h-full object-cover object-top ${member.objectPositionClass}`}
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center bg-[#F0F4F8] text-[#0F2D4A]">
@@ -67,15 +71,17 @@ export function LeadershipSection({ compact = false, onViewAbout }: LeadershipSe
                 )}
               </div>
 
-              <div className="p-5 flex-1 flex flex-col">
+              <div className="p-4 flex-1 flex flex-col">
                 <p className="text-xs font-semibold text-[#0F2D4A]">{member.role}</p>
-                <h3 className="mt-1 text-lg font-bold tracking-tight text-[#0B1F33]">
+                <h3 className="mt-1 text-base font-bold tracking-tight text-[#0B1F33]">
                   {member.name}
                 </h3>
                 {member.secondaryRole && (
                   <p className="mt-0.5 text-[11px] text-[#58677A]">{member.secondaryRole}</p>
                 )}
-                <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">{member.bio}</p>
+                <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#334155]">
+                  {member.bio}
+                </p>
               </div>
             </article>
           ))}

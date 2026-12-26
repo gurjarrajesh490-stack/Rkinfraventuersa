@@ -14,25 +14,25 @@ interface OfficePhoto {
 
 const OFFICE_PHOTOS: OfficePhoto[] = [
   {
-    src: '/src/assets/images/office_reception_1798038558742.jpg',
+    src: '/assets/optimized/office-reception.webp',
     title: 'Reception & Client Lounge',
     caption: 'Calm, welcoming space for project briefings and consultations.',
     alt: 'Minimalist corporate reception lounge with vertical wood slats and navy sofa',
   },
   {
-    src: '/src/assets/images/office_team_workstation_1798038558207.jpg',
+    src: '/assets/optimized/office-workstation.webp',
     title: 'Development Floor',
     caption: 'Dedicated workstations for Android engineering, QA, and UI design.',
     alt: 'Bright software development office floor with white desks and daylight windows',
   },
   {
-    src: '/src/assets/images/office_meeting_room_1798038558588.jpg',
+    src: '/assets/optimized/office-meeting.webp',
     title: 'Strategy & Review Room',
     caption: 'Planning product roadmaps, privacy audits, and client app milestones.',
     alt: 'Modern glass-walled corporate meeting room with oak table and navy chairs',
   },
   {
-    src: '/src/assets/images/hero_software_studio_1798035381373.jpg',
+    src: '/assets/optimized/office-testing.webp',
     title: 'Device Testing Desk',
     caption: 'Hands-on testing across Android screen sizes before Google Play release.',
     alt: 'Daylight studio desk with laptop, Android smartphone, and deep navy notebook',
@@ -236,6 +236,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     <img
                       src={photo.src}
                       alt={photo.alt}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [photo.src]: true }))
@@ -291,6 +295,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <img
                 src={selectedPhoto.src}
                 alt={selectedPhoto.alt}
+                width={800}
+                height={600}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
