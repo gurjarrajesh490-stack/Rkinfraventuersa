@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, X, Building2 } from 'lucide-react';
 import { ORGANIZATION } from '../data/organization';
 import { LeadershipSection } from './LeadershipSection';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import type { PageId } from './Header';
 
 interface OfficePhoto {
@@ -48,6 +49,13 @@ const ORGANIZATION_RECORDS = [
     value: ORGANIZATION.email,
     mono: true,
     isEmail: true,
+  },
+  {
+    label: 'Official Contact Number',
+    value: ORGANIZATION.phone,
+    mono: true,
+    tabular: true,
+    isPhone: true,
   },
   {
     label: 'Registered / Business Address',
@@ -165,6 +173,25 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                         >
                           {row.value}
                         </a>
+                      ) : row.isPhone ? (
+                        <span className="inline-flex items-center gap-2">
+                          <a
+                            href={ORGANIZATION.phoneHref}
+                            className="text-[#0F2D4A] underline underline-offset-4 decoration-[#B9C8D9] hover:decoration-[#0F2D4A]"
+                          >
+                            {row.value}
+                          </a>
+                          <a
+                            href={ORGANIZATION.whatsappHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Chat on WhatsApp"
+                            title="Chat on WhatsApp"
+                            className="inline-flex items-center justify-center rounded-full hover:opacity-90 transition-opacity shrink-0"
+                          >
+                            <WhatsAppIcon className="w-5 h-5" />
+                          </a>
+                        </span>
                       ) : (
                         row.value
                       )}

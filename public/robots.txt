@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rkinfraventures.in/sitemap.xml

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, Copy, Loader2, Mail } from 'lucide-react';
+import { Check, Copy, Loader2, Mail, Phone } from 'lucide-react';
 import { ORGANIZATION } from '../data/organization';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
-type CopiedField = 'email' | 'address' | 'message' | null;
+type CopiedField = 'email' | 'phone' | 'address' | 'message' | null;
 
 interface ContactSectionProps {
   initialTopic?: string;
@@ -41,7 +42,7 @@ export function ContactSection({
     return () => window.clearTimeout(timer);
   }, [focusFormToken]);
 
-  async function handleCopy(value: string, field: 'email' | 'address' | 'message') {
+  async function handleCopy(value: string, field: 'email' | 'phone' | 'address' | 'message') {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(field);
@@ -230,6 +231,56 @@ export function ContactSection({
                       <>
                         <Copy className="w-3.5 h-3.5 text-[#58677A]" aria-hidden="true" />
                         Copy Email
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="bg-white border border-[#DCE3EC] rounded-md p-6">
+                <h3 className="text-xs font-semibold text-[#58677A] mb-1">
+                  Official Contact Number
+                </h3>
+                <p className="text-base font-semibold text-[#0B1F33] tabular-nums">
+                  <a
+                    href={ORGANIZATION.phoneHref}
+                    className="hover:text-[#0F2D4A] underline underline-offset-4 decoration-[#B9C8D9]"
+                  >
+                    {ORGANIZATION.phone}
+                  </a>
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <a
+                    href={ORGANIZATION.phoneHref}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-[#0F2D4A] hover:bg-[#163C61] rounded-md transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                    Call Now
+                  </a>
+                  <a
+                    href={ORGANIZATION.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat on WhatsApp"
+                    title="Chat on WhatsApp"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#DCE3EC] bg-white hover:bg-[#F5F7FA] transition-colors shrink-0"
+                  >
+                    <WhatsAppIcon className="w-5 h-5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(ORGANIZATION.phone, 'phone')}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#0B1F33] bg-white border border-[#DCE3EC] hover:bg-[#F5F7FA] rounded-md transition-colors cursor-pointer"
+                  >
+                    {copied === 'phone' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#0F2D4A]" aria-hidden="true" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#58677A]" aria-hidden="true" />
+                        Copy Number
                       </>
                     )}
                   </button>

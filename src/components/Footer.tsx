@@ -1,5 +1,6 @@
 import { ORGANIZATION } from '../data/organization';
 import type { PageId } from './Header';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -36,19 +37,19 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-3 text-sm text-slate-300 leading-relaxed max-w-md">
               {ORGANIZATION.coreBusiness}
             </p>
-            <p className="mt-3 text-sm text-slate-300">
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-300">
               <a
                 href={ORGANIZATION.domain}
                 className="font-mono text-xs text-slate-200 underline underline-offset-4 decoration-slate-500 hover:text-white"
               >
                 {ORGANIZATION.domainLabel}
               </a>
-              <span className="mx-2 text-slate-600" aria-hidden="true">
+              <span className="text-slate-600" aria-hidden="true">
                 ·
               </span>
               <a
                 href={`mailto:${ORGANIZATION.email}`}
-                className="text-slate-200 underline underline-offset-4 decoration-slate-500 hover:text-white"
+                className="text-slate-200 underline underline-offset-4 decoration-slate-500 hover:text-white break-all"
               >
                 {ORGANIZATION.email}
               </a>
@@ -84,6 +85,25 @@ export function Footer({ onNavigate }: FooterProps) {
               <br />
               Attn: {ORGANIZATION.representative}
               <br />
+              <span className="inline-flex items-center gap-2 my-0.5">
+                <a
+                  href={ORGANIZATION.phoneHref}
+                  className="text-slate-200 underline underline-offset-4 decoration-slate-500 hover:text-white tabular-nums"
+                >
+                  {ORGANIZATION.phone}
+                </a>
+                <a
+                  href={ORGANIZATION.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  title="Chat on WhatsApp"
+                  className="inline-flex items-center justify-center rounded-full hover:opacity-90 transition-opacity shrink-0"
+                >
+                  <WhatsAppIcon className="w-5 h-5" />
+                </a>
+              </span>
+              <br />
               {ORGANIZATION.address}
             </address>
           </div>
@@ -95,9 +115,29 @@ export function Footer({ onNavigate }: FooterProps) {
             D-U-N-S records.
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 text-xs text-slate-400">
             <p>&copy; 2026 {ORGANIZATION.name}. All rights reserved.</p>
-            <p>Representative / Member: {ORGANIZATION.representative}</p>
+            <div className="sm:text-right space-y-1">
+              <p>Representative / Member: {ORGANIZATION.representative}</p>
+              <p className="inline-flex items-center gap-2 sm:justify-end">
+                <a
+                  href={ORGANIZATION.phoneHref}
+                  className="text-slate-200 underline underline-offset-4 decoration-slate-500 hover:text-white tabular-nums"
+                >
+                  {ORGANIZATION.phone}
+                </a>
+                <a
+                  href={ORGANIZATION.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  title="Chat on WhatsApp"
+                  className="inline-flex items-center justify-center rounded-full hover:opacity-90 transition-opacity shrink-0"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </div>

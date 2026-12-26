@@ -4,6 +4,9 @@ export const ORGANIZATION = {
   domain: 'https://rkinfraventures.in',
   domainLabel: 'rkinfraventures.in',
   email: 'support@rkinfraventures.in',
+  phone: '+91 9352185151',
+  phoneHref: 'tel:+919352185151',
+  whatsappHref: 'https://wa.me/919352185151',
   address: 'Tan Amai, Near Sekhana Hotel, Kotputli, Jaipur, Rajasthan - 303108, India',
   tagline: 'Building Practical Mobile Applications for Global Audiences',
   coreBusiness:
